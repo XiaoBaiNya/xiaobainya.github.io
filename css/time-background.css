@@ -1,0 +1,184 @@
+/* 白天 / 黄昏 / 晚上 三张页面背景图与时段氛围色 */
+
+html[data-bg-period='day'] {
+  --time-bg-overlay: rgba(247, 251, 255, 0.42);
+  --hue: 214deg;
+  --sat: 100%;
+  --period-selection: rgba(85, 153, 255, 0.26);
+  --period-glow: rgba(85, 153, 255, 0.42);
+  --period-action-gradient: linear-gradient(90deg, #5599ff 0%, #7c8cff 50%, #a78bfa 100%);
+  --period-search-gradient: linear-gradient(90deg, #5599ff 0%, #7c8cff 35%, #a78bfa 70%, #f59e0b 100%);
+  --period-leftbar-base: hsl(206 58% 88%);
+  --period-leftbar-top: hsl(198 92% 84%);
+  --period-leftbar-right: hsl(230 82% 88%);
+  --period-leftbar-bottom: hsl(280 72% 90%);
+  --period-leftbar-opacity: 0.38;
+}
+
+html[data-bg-period='sunset'] {
+  --time-bg-overlay: rgba(255, 247, 240, 0.44);
+  --hue: 22deg;
+  --sat: 92%;
+  --period-selection: rgba(244, 114, 182, 0.24);
+  --period-glow: rgba(251, 146, 60, 0.42);
+  --period-action-gradient: linear-gradient(90deg, #fb923c 0%, #f472b6 52%, #a78bfa 100%);
+  --period-search-gradient: linear-gradient(90deg, #fb923c 0%, #f472b6 38%, #c084fc 72%, #fbbf24 100%);
+  --period-leftbar-base: hsl(24 56% 88%);
+  --period-leftbar-top: hsl(20 92% 84%);
+  --period-leftbar-right: hsl(330 82% 87%);
+  --period-leftbar-bottom: hsl(270 72% 87%);
+  --period-leftbar-opacity: 0.38;
+}
+
+html[data-bg-period='night'] {
+  --time-bg-overlay: rgba(236, 242, 255, 0.54);
+  --hue: 228deg;
+  --sat: 84%;
+  --period-selection: rgba(99, 102, 241, 0.28);
+  --period-glow: rgba(129, 140, 248, 0.46);
+  --period-action-gradient: linear-gradient(90deg, #4f7df3 0%, #7c5ce6 52%, #b06ae0 100%);
+  --period-search-gradient: linear-gradient(90deg, #4f7df3 0%, #7c5ce6 38%, #b06ae0 72%, #5eead4 100%);
+  --period-leftbar-base: hsl(226 42% 86%);
+  --period-leftbar-top: hsl(222 78% 84%);
+  --period-leftbar-right: hsl(252 65% 87%);
+  --period-leftbar-bottom: hsl(214 60% 82%);
+  --period-leftbar-opacity: 0.4;
+}
+
+/* 深色模式：手动切换 */
+html[data-theme='dark'][data-bg-period='day'] {
+  --time-bg-overlay: rgba(10, 16, 30, 0.52);
+  --period-selection: rgba(96, 165, 250, 0.3);
+  --period-glow: rgba(96, 165, 250, 0.46);
+  --period-leftbar-base: hsl(220 24% 15%);
+  --period-leftbar-top: hsl(214 55% 22%);
+  --period-leftbar-right: hsl(228 42% 24%);
+  --period-leftbar-bottom: hsl(260 34% 25%);
+  --period-leftbar-opacity: 0.44;
+}
+
+html[data-theme='dark'][data-bg-period='sunset'] {
+  --time-bg-overlay: rgba(16, 12, 24, 0.46);
+  --period-selection: rgba(244, 114, 182, 0.28);
+  --period-glow: rgba(251, 146, 60, 0.44);
+  --period-leftbar-base: hsl(258 24% 15%);
+  --period-leftbar-top: hsl(18 55% 24%);
+  --period-leftbar-right: hsl(330 42% 26%);
+  --period-leftbar-bottom: hsl(280 38% 25%);
+  --period-leftbar-opacity: 0.44;
+}
+
+html[data-theme='dark'][data-bg-period='night'] {
+  --time-bg-overlay: rgba(6, 10, 20, 0.32);
+  --period-selection: rgba(129, 140, 248, 0.32);
+  --period-glow: rgba(129, 140, 248, 0.5);
+  --period-leftbar-base: hsl(224 30% 12%);
+  --period-leftbar-top: hsl(220 52% 20%);
+  --period-leftbar-right: hsl(250 42% 23%);
+  --period-leftbar-bottom: hsl(212 48% 18%);
+  --period-leftbar-opacity: 0.46;
+}
+
+/* 深色模式：跟随系统 */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme])[data-bg-period='day'] {
+    --time-bg-overlay: rgba(10, 16, 30, 0.52);
+    --period-selection: rgba(96, 165, 250, 0.3);
+    --period-glow: rgba(96, 165, 250, 0.46);
+    --period-leftbar-base: hsl(220 24% 15%);
+    --period-leftbar-top: hsl(214 55% 22%);
+    --period-leftbar-right: hsl(228 42% 24%);
+    --period-leftbar-bottom: hsl(260 34% 25%);
+    --period-leftbar-opacity: 0.44;
+  }
+
+  html:not([data-theme])[data-bg-period='sunset'] {
+    --time-bg-overlay: rgba(16, 12, 24, 0.46);
+    --period-selection: rgba(244, 114, 182, 0.28);
+    --period-glow: rgba(251, 146, 60, 0.44);
+    --period-leftbar-base: hsl(258 24% 15%);
+    --period-leftbar-top: hsl(18 55% 24%);
+    --period-leftbar-right: hsl(330 42% 26%);
+    --period-leftbar-bottom: hsl(280 38% 25%);
+    --period-leftbar-opacity: 0.44;
+  }
+
+  html:not([data-theme])[data-bg-period='night'] {
+    --time-bg-overlay: rgba(6, 10, 20, 0.32);
+    --period-selection: rgba(129, 140, 248, 0.32);
+    --period-glow: rgba(129, 140, 248, 0.5);
+    --period-leftbar-base: hsl(224 30% 12%);
+    --period-leftbar-top: hsl(220 52% 20%);
+    --period-leftbar-right: hsl(250 42% 23%);
+    --period-leftbar-bottom: hsl(212 48% 18%);
+    --period-leftbar-opacity: 0.46;
+  }
+}
+
+body > .site-background {
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+}
+
+html[data-bg-period='day'] body > .site-background {
+  background-image: url('/images/bg-day.webp');
+}
+
+html[data-bg-period='sunset'] body > .site-background {
+  background-image: url('/images/bg-sunset.webp');
+}
+
+html[data-bg-period='night'] body > .site-background {
+  background-image: url('/images/bg-night.webp');
+}
+
+body > .site-background .site-background__blur {
+  --blur-px: 0px;
+  --blur-sat: 120%;
+  background-color: var(--time-bg-overlay, rgba(247, 251, 255, 0.42)) !important;
+  backdrop-filter: saturate(var(--blur-sat)) blur(var(--blur-px));
+  -webkit-backdrop-filter: saturate(var(--blur-sat)) blur(var(--blur-px));
+  pointer-events: none;
+}
+
+body > .site-background .site-background__blur:hover {
+  background-color: var(--time-bg-overlay, rgba(247, 251, 255, 0.42)) !important;
+}
+
+/* 左侧栏渐变背景：随时间段变化 */
+.site-region--leftbar .site-region__decoration {
+  background-color: var(--period-leftbar-base, hsl(206 58% 88%));
+  background-image:
+    radial-gradient(ellipse at 28% 24%, var(--period-leftbar-top, hsl(198 92% 84%)) 0%, var(--period-leftbar-top, hsl(198 92% 84%)) 65%, transparent 100%),
+    radial-gradient(ellipse at 60% 50%, var(--period-leftbar-right, hsl(230 82% 88%)) 0%, var(--period-leftbar-right, hsl(230 82% 88%)) 60%, transparent 100%),
+    conic-gradient(from 210deg at 32% 72%, var(--period-leftbar-bottom, hsl(280 72% 90%)) 0deg, var(--period-leftbar-bottom, hsl(280 72% 90%)) 110deg, transparent 190deg, var(--period-leftbar-top, hsl(198 92% 84%)) 270deg, transparent 360deg);
+  background-position: left top, right 42%, left bottom;
+  background-size: 56% 34%, 52% 30%, 60% 38%;
+  background-repeat: no-repeat;
+  filter: blur(var(--blur-px, 24px)) opacity(var(--period-leftbar-opacity, 0.38));
+}
+
+/* 主操作按钮与搜索框渐变：随时间段变化 */
+a.button.start.gradient {
+  background-image: var(--period-action-gradient, linear-gradient(90deg, #5599ff 0%, #7c8cff 50%, #a78bfa 100%)) !important;
+  color: #fff !important;
+}
+
+.search-wrapper > .search-form:after {
+  background-image: var(--period-search-gradient, linear-gradient(90deg, #5599ff 0%, #7c8cff 35%, #a78bfa 70%, #f59e0b 100%)) !important;
+}
+
+/* 选中文字与基础强调色 */
+::selection {
+  background: var(--period-selection, rgba(85, 153, 255, 0.26));
+  color: inherit;
+}
+
+/* 减少动效 / 省电模式下保持柔和的时段渐变 */
+@media (prefers-reduced-motion: reduce) {
+  .site-region--leftbar .site-region__decoration {
+    filter: blur(var(--blur-px, 24px)) opacity(var(--period-leftbar-opacity, 0.38));
+  }
+}

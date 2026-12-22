@@ -1,0 +1,271 @@
+/* Glass 预设：尽量让卡片、导航、侧栏都保持透明 / 半透明玻璃质感 */
+
+:root {
+  --card: rgba(255, 255, 255, 0.28);
+  --glass-tint: rgba(255, 255, 255, 0.16);
+  --glass-tint-strong: rgba(255, 255, 255, 0.28);
+  --glass-tint-soft: rgba(255, 255, 255, 0.12);
+  --glass-line: rgba(255, 255, 255, 0.42);
+  --glass-blur: 14px;
+  --glass-shadow: 0 4px 24px rgba(31, 45, 61, 0.08);
+}
+
+:root[data-theme='light'] {
+  --card: rgba(255, 255, 255, 0.28);
+  --glass-tint: rgba(255, 255, 255, 0.16);
+  --glass-tint-strong: rgba(255, 255, 255, 0.28);
+  --glass-tint-soft: rgba(255, 255, 255, 0.12);
+  --glass-line: rgba(255, 255, 255, 0.42);
+}
+
+:root[data-theme='dark'] {
+  --card: rgba(16, 22, 38, 0.38);
+  --glass-tint: rgba(22, 30, 48, 0.32);
+  --glass-tint-strong: rgba(22, 30, 48, 0.46);
+  --glass-tint-soft: rgba(22, 30, 48, 0.24);
+  --glass-line: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --card: rgba(16, 22, 38, 0.38);
+    --glass-tint: rgba(22, 30, 48, 0.32);
+    --glass-tint-strong: rgba(22, 30, 48, 0.46);
+    --glass-tint-soft: rgba(22, 30, 48, 0.24);
+    --glass-line: rgba(255, 255, 255, 0.12);
+    --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.22);
+  }
+}
+
+/* 主题的玻璃表面（左栏 / 弹层等）：降低白色遮罩与模糊强度 */
+.ui-surface::before {
+  background: var(--glass-tint-soft) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+}
+
+.ui-surface::after {
+  --blur-px: 10px;
+  --blur-sat: 140%;
+  box-shadow: inset 0 0 20px 2px var(--glass-line) !important;
+}
+
+/* 文章列表卡片 */
+.post-list .post-card {
+  background-color: var(--card);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  box-shadow: inset 0 1px 0 var(--glass-line), var(--glass-shadow);
+}
+
+/* 列表顶部导航条 */
+.listing-nav__surface {
+  background: var(--card);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  box-shadow: inset 0 1px 0 var(--glass-line), var(--glass-shadow);
+}
+
+.listing-nav__surface.is-pinned::before {
+  background: var(--glass-tint-soft) !important;
+}
+
+.listing-nav__surface.is-pinned::after {
+  --blur-px: 10px;
+  --blur-sat: 140%;
+  box-shadow: inset 0 0 20px 2px var(--glass-line) !important;
+}
+
+/* 分页、搜索弹窗 */
+.paginator-wrap {
+  background-color: var(--card);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  box-shadow: inset 0 1px 0 var(--glass-line), var(--glass-shadow);
+}
+
+.search-dialog {
+  background: var(--card);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: inset 0 1px 0 var(--glass-line), var(--glass-shadow);
+}
+
+/* 侧栏组件 */
+.site-region--rightbar .widget-wrapper.markdown .widget-body,
+.site-region--leftbar .widget-wrapper.markdown .widget-body {
+  background: var(--glass-tint-soft) !important;
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+}
+
+.widget-wrapper.timeline .tag-plugin.timeline .timenode .body,
+.site-region--leftbar .widget-wrapper.timeline .body {
+  background: var(--glass-tint) !important;
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  box-shadow: inset 0 1px 0 var(--glass-line);
+}
+
+.widget-wrapper.timeline .tag-plugin.timeline .timenode .body .highlight,
+.widget-wrapper.timeline .tag-plugin.timeline .timenode .body pre:not([class]):has(> code),
+.widgets .loading-wrap {
+  background: var(--glass-tint-soft) !important;
+}
+
+.widget-wrapper.ghrepo .repo,
+.widget-wrapper.user-card .widget-body {
+  background: var(--card);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  box-shadow: inset 0 1px 0 var(--glass-line), var(--glass-shadow);
+}
+
+/* 文章底部、页脚等 --block 表面更通透 */
+.article-footer,
+.related-wrap .item,
+.page-footer {
+  background-color: transparent !important;
+}
+
+/* 交互项（左侧菜单、搜索按钮、悬浮态） */
+.ui-interactive.has-hover-surface,
+.ui-interactive:hover,
+.ui-interactive:focus-visible,
+.ui-interactive:active,
+.ui-interactive.active,
+.ui-interactive.is-active,
+details[open] > .ui-interactive {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 50%), var(--glass-tint) !important;
+  box-shadow: inset 0 1px 0 var(--glass-line) !important;
+}
+
+.ui-interactive.active,
+.ui-interactive.is-active {
+  background: var(--glass-tint-strong) !important;
+}
+
+/* 右侧栏 / 抽屉在窄屏下的表面 */
+.site-region--rightbar .site-region__surface.ui-drawer-surface,
+.site-region--leftbar .site-region__surface.ui-surface {
+  background: transparent !important;
+}
+
+/* 修掉右侧滑栏主题自带的白色伪元素底 */
+.site-region--rightbar .site-region__surface.ui-drawer-surface::before,
+.site-region--rightbar .site-region__surface.ui-drawer-surface::after {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* 右侧目录容器保持透明 */
+.site-region--rightbar .widgets > .widget-instance--toc:not(:last-child) > .widget-wrapper.toc,
+.site-region--rightbar .widgets .widget-wrapper.toc {
+  background: transparent !important;
+}
+
+@media screen and (max-width: 1180px) {
+  .site-region--rightbar .site-region__surface.ui-drawer-surface {
+    background: var(--glass-tint) !important;
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .site-region--leftbar .site-region__surface.ui-surface {
+    background: var(--glass-tint-strong) !important;
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+  }
+
+  .site-region--rightbar .site-region__surface.ui-drawer-surface {
+    background: var(--glass-tint-strong) !important;
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+  }
+
+  /* 移动端降低大面积模糊开销 */
+  .post-list .post-card,
+  .listing-nav__surface,
+  .paginator-wrap,
+  .search-dialog,
+  .widget-wrapper.ghrepo .repo,
+  .widget-wrapper.user-card .widget-body {
+    backdrop-filter: blur(8px) saturate(130%) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(130%) !important;
+  }
+
+  .site-region--rightbar .widget-wrapper.markdown .widget-body,
+  .site-region--leftbar .widget-wrapper.markdown .widget-body,
+  .widget-wrapper.timeline .tag-plugin.timeline .timenode .body,
+  .site-region--leftbar .widget-wrapper.timeline .body {
+    backdrop-filter: blur(6px) saturate(120%) !important;
+    -webkit-backdrop-filter: blur(6px) saturate(120%) !important;
+  }
+}
+
+/* 头像：渐变描边与时段柔光 */
+.brand-wrap .brand-image--avatar {
+  box-sizing: border-box;
+  padding: 2px;
+  background: linear-gradient(135deg, #5599ff 0%, #8b5cf6 52%, #ec4899 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.38), 0 0 18px var(--period-glow, rgba(85, 153, 255, 0.42));
+  transition: box-shadow 0.3s ease;
+}
+
+.brand-wrap .brand-image--avatar:hover {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55), 0 0 24px var(--period-glow, rgba(85, 153, 255, 0.55));
+}
+
+.widget-wrapper.ghuser .avatar img {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 0 16px var(--period-glow, rgba(85, 153, 255, 0.42));
+}
+
+/* 不支持背景模糊时的可读性兜底 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root,
+  :root[data-theme='light'] {
+    --card: rgba(255, 255, 255, 0.72);
+    --glass-tint: rgba(255, 255, 255, 0.56);
+    --glass-tint-strong: rgba(255, 255, 255, 0.68);
+    --glass-tint-soft: rgba(255, 255, 255, 0.5);
+  }
+
+  :root[data-theme='dark'] {
+    --card: rgba(16, 22, 38, 0.72);
+    --glass-tint: rgba(22, 30, 48, 0.58);
+    --glass-tint-strong: rgba(22, 30, 48, 0.7);
+    --glass-tint-soft: rgba(22, 30, 48, 0.52);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  :root[data-theme='light'] {
+    --card: rgba(255, 255, 255, 0.78);
+    --glass-tint: rgba(255, 255, 255, 0.64);
+    --glass-tint-strong: rgba(255, 255, 255, 0.76);
+    --glass-tint-soft: rgba(255, 255, 255, 0.56);
+  }
+
+  :root[data-theme='dark'] {
+    --card: rgba(16, 22, 38, 0.78);
+    --glass-tint: rgba(22, 30, 48, 0.66);
+    --glass-tint-strong: rgba(22, 30, 48, 0.78);
+    --glass-tint-soft: rgba(22, 30, 48, 0.58);
+  }
+
+  .post-list .post-card,
+  .listing-nav__surface,
+  .paginator-wrap,
+  .search-dialog,
+  .site-region--rightbar .site-region__surface.ui-drawer-surface,
+  .site-region--leftbar .site-region__surface.ui-surface {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
