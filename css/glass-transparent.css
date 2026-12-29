@@ -254,11 +254,11 @@ details[open] > .ui-interactive {
   }
 }
 
-/* 头像：渐变描边与时段柔光 */
+/* 头像：时段纯色描边与柔光 */
 .brand-wrap .brand-image--avatar {
   box-sizing: border-box;
   padding: 2px;
-  background: linear-gradient(135deg, #5599ff 0%, #8b5cf6 52%, #ec4899 100%);
+  background: var(--period-accent, #5599ff);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.38), 0 0 18px var(--period-glow, rgba(85, 153, 255, 0.42));
   transition: box-shadow 0.3s ease;
 }
