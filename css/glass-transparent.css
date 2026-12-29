@@ -168,24 +168,58 @@ details[open] > .ui-interactive {
 }
 
 @media screen and (max-width: 1180px) {
+  .site-region--rightbar {
+    will-change: transform;
+  }
+
   .site-region--rightbar .site-region__surface.ui-drawer-surface {
+    position: relative;
     background: var(--glass-tint) !important;
-    backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%) !important;
+  }
+
+  /* 右侧滑栏复刻左侧栏的时段色彩；仅保留柔和渐变，不再叠加第二层实时模糊 */
+  .site-region--rightbar .site-region__surface.ui-drawer-surface::before {
+    z-index: -2;
+    inset: 16px;
+    border-radius: inherit;
+    corner-shape: round !important;
+    background-color: var(--period-leftbar-base, hsl(206 58% 88%)) !important;
+    background-image: var(--period-aurora) !important;
+    background-position: var(--period-aurora-position) !important;
+    background-size: var(--period-aurora-size) !important;
+    background-repeat: no-repeat !important;
+    opacity: var(--period-leftbar-opacity, 0.38);
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 右侧滑栏的玻璃蒙层与内高光：只保留底色和描边，不再做背景模糊 */
+  .site-region--rightbar .site-region__surface.ui-drawer-surface::after {
+    z-index: -1;
+    background: var(--glass-tint-soft) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: inset 0 0 20px 2px var(--glass-line) !important;
+    -webkit-mask-image: none !important;
+    mask: none !important;
   }
 }
 
 @media screen and (max-width: 768px) {
   .site-region--leftbar .site-region__surface.ui-surface {
     background: var(--glass-tint-strong) !important;
-    backdrop-filter: blur(10px) saturate(140%);
-    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
   }
 
   .site-region--rightbar .site-region__surface.ui-drawer-surface {
     background: var(--glass-tint-strong) !important;
-    backdrop-filter: blur(10px) saturate(140%);
-    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: blur(10px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
   }
 
   /* 移动端降低大面积模糊开销 */
@@ -205,6 +239,18 @@ details[open] > .ui-interactive {
   .site-region--leftbar .widget-wrapper.timeline .body {
     backdrop-filter: blur(6px) saturate(120%) !important;
     -webkit-backdrop-filter: blur(6px) saturate(120%) !important;
+  }
+}
+
+/* 右侧滑栏内的卡片不再逐层做背景模糊，避免滑入动画重复合成 */
+@media screen and (max-width: 1180px) {
+  .site-region--rightbar .widget-wrapper.markdown .widget-body,
+  .site-region--rightbar .widget-wrapper.timeline .tag-plugin.timeline .timenode .body,
+  .site-region--rightbar .widget-wrapper.ghrepo .repo,
+  .site-region--rightbar .widget-wrapper.user-card .widget-body {
+    background: var(--glass-tint-strong) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 }
 

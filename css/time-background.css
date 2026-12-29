@@ -1,6 +1,17 @@
 /* 白天 / 黄昏 / 晚上 三张页面背景图与时段氛围色 */
 
+/* 左侧栏与右侧滑栏共用的时段渐变装饰 */
+:root {
+  --period-aurora:
+    radial-gradient(ellipse at 28% 24%, var(--period-leftbar-top, hsl(198 92% 84%)) 0%, var(--period-leftbar-top, hsl(198 92% 84%)) 65%, transparent 100%),
+    radial-gradient(ellipse at 60% 50%, var(--period-leftbar-right, hsl(230 82% 88%)) 0%, var(--period-leftbar-right, hsl(230 82% 88%)) 60%, transparent 100%),
+    conic-gradient(from 210deg at 32% 72%, var(--period-leftbar-bottom, hsl(280 72% 90%)) 0deg, var(--period-leftbar-bottom, hsl(280 72% 90%)) 110deg, transparent 190deg, var(--period-leftbar-top, hsl(198 92% 84%)) 270deg, transparent 360deg);
+  --period-aurora-position: left top, right 42%, left bottom;
+  --period-aurora-size: 56% 34%, 52% 30%, 60% 38%;
+}
+
 html[data-bg-period='day'] {
+  --time-bg-fallback: #dbeafe;
   --time-bg-overlay: rgba(247, 251, 255, 0.42);
   --hue: 214deg;
   --sat: 100%;
@@ -16,6 +27,7 @@ html[data-bg-period='day'] {
 }
 
 html[data-bg-period='sunset'] {
+  --time-bg-fallback: #f9d9c0;
   --time-bg-overlay: rgba(255, 247, 240, 0.44);
   --hue: 22deg;
   --sat: 92%;
@@ -31,6 +43,7 @@ html[data-bg-period='sunset'] {
 }
 
 html[data-bg-period='night'] {
+  --time-bg-fallback: #0c1428;
   --time-bg-overlay: rgba(236, 242, 255, 0.54);
   --hue: 228deg;
   --sat: 84%;
@@ -115,10 +128,24 @@ html[data-theme='dark'][data-bg-period='night'] {
   }
 }
 
+/* 移动端禁止根部页面下拉刷新和过度滚动，避免 fixed 背景被整体拖拽 */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
 body > .site-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  background-color: var(--time-bg-fallback, #eef6ff);
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
+  background-attachment: scroll;
+  transform: translateZ(0);
   pointer-events: none;
 }
 
@@ -150,12 +177,9 @@ body > .site-background .site-background__blur:hover {
 /* 左侧栏渐变背景：随时间段变化 */
 .site-region--leftbar .site-region__decoration {
   background-color: var(--period-leftbar-base, hsl(206 58% 88%));
-  background-image:
-    radial-gradient(ellipse at 28% 24%, var(--period-leftbar-top, hsl(198 92% 84%)) 0%, var(--period-leftbar-top, hsl(198 92% 84%)) 65%, transparent 100%),
-    radial-gradient(ellipse at 60% 50%, var(--period-leftbar-right, hsl(230 82% 88%)) 0%, var(--period-leftbar-right, hsl(230 82% 88%)) 60%, transparent 100%),
-    conic-gradient(from 210deg at 32% 72%, var(--period-leftbar-bottom, hsl(280 72% 90%)) 0deg, var(--period-leftbar-bottom, hsl(280 72% 90%)) 110deg, transparent 190deg, var(--period-leftbar-top, hsl(198 92% 84%)) 270deg, transparent 360deg);
-  background-position: left top, right 42%, left bottom;
-  background-size: 56% 34%, 52% 30%, 60% 38%;
+  background-image: var(--period-aurora);
+  background-position: var(--period-aurora-position);
+  background-size: var(--period-aurora-size);
   background-repeat: no-repeat;
   filter: blur(var(--blur-px, 24px)) opacity(var(--period-leftbar-opacity, 0.38));
 }
